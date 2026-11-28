@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sanjeev</title>
+  <meta name="description" content="Interactive game-style developer portfolio — explore a cozy cartoon village or switch to a classic portfolio.">
+  <meta name="theme-color" content="#8EC9F0">
+  <meta name="color-scheme" content="light">
+
+  <link rel="icon" type="image/png" href="assets/images/profile/favicon-sanjeev.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="modulepreload" href="js/app.js?v=intro-nofooter-2026-11-28">
+  <script type="module" src="js/app.js?v=intro-nofooter-2026-11-28"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scene-root" data-skip-link>Skip to content</a>
+
+  <div class="app" id="app">
+    <main class="scene-root" id="scene-root" tabindex="-1" aria-live="off">
+      <div class="boot-screen" role="status">
+        <span class="boot-screen__house" aria-hidden="true"></span>
+        <span class="boot-screen__text">Loading the village…</span>
+      </div>
+    </main>
+  </div>
+
+  <div id="dialog-root"></div>
+  <div class="toast-region" id="toast-root" role="region" aria-label="Notifications"></div>
+  <div class="visually-hidden" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">
+      This interactive portfolio needs JavaScript. Please enable it to explore the village.
+    </div>
+  </noscript>
+</body>
+</html>

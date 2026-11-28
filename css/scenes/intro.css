@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Screen 1 — Intro
+   ========================================================================== */
+.intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-blue) 38%, var(--sky-light) 78%);
+}
+
+.intro .navbar__link:hover,
+.intro .navbar__link[aria-current="page"] {
+  background: rgb(255 244 220 / 0.85);
+}
+
+/* --- Sky & clouds ---------------------------------------------------------- */
+.intro__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro__sun {
+  position: absolute;
+  top: 9%;
+  right: 12%;
+  width: clamp(56px, 9vw, 110px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF6CF 0 55%, rgb(255 233 168 / 0.6) 56% 70%, transparent 71%);
+}
+
+/* Shared drifting cloud (intro + village) */
+.drifting-cloud {
+  position: absolute;
+  left: 0;
+  width: calc(140px * var(--cloud-scale, 1));
+  animation-name: cloud-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.drifting-cloud__inner {
+  animation: cloud-float 7s var(--ease-in-out) infinite;
+}
+
+.drifting-cloud svg {
+  width: 100%;
+  height: auto;
+}
+
+/* --- Landscape --------------------------------------------------------------- */
+.intro__land {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: min(52vh, 560px);
+  pointer-events: none;
+}
+
+.intro__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.intro__layer svg {
+  width: 100%;
+  height: 100%;
+}
+
+.intro__layer--mountains {
+  bottom: 22%;
+  top: -8%;
+}
+
+.intro__layer--hills {
+  top: 18%;
+  bottom: 0;
+}
+
+.intro__ground {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  background: var(--grass-green);
+  border-top: var(--border-thick);
+}
+
+.intro__tree {
+  position: absolute;
+  bottom: 70%;
+  transform-origin: 50% 100%;
+}
+
+.intro__tree svg {
+  height: clamp(110px, 18vh, 220px);
+  width: auto;
+}
+
+.intro__tree--a { left: 3%; }
+.intro__tree--b { left: 16%; bottom: 62%; }
+
+.intro__tree--b svg {
+  height: clamp(80px, 13vh, 160px);
+}
+
+.intro__fence {
+  position: absolute;
+  left: 22%;
+  bottom: 55%;
+  width: clamp(160px, 22vw, 360px);
+}
+
+.intro__fence svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Only trees marked .sway animate (keeps distant layers cheap on phones) */
+.sway .tree-crown {
+  transform-box: view-box;
+  transform-origin: 100px 230px;
+  animation: sway 5.5s var(--ease-in-out) infinite;
+}
+
+/* --- Content ------------------------------------------------------------------- */
+.intro__content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  padding-top: calc(var(--nav-height) + var(--safe-top) + clamp(1rem, 5vh, 3.5rem));
+  padding-bottom: 19rem; /* room for the landscape, character and bubble on phones */
+}
+
+.intro__hero {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+
+.intro__eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  background: rgb(255 244 220 / 0.85);
+  border: var(--border-thin);
+  border-radius: var(--radius-pill);
+}
+
+.intro__title {
+  margin-top: var(--space-4);
+  font-size: var(--fs-3xl);
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 0 rgb(255 244 220 / 0.7);
+}
+
+.intro__name {
+  display: inline-block;
+  color: var(--roof-red);
+  -webkit-text-stroke: 1px var(--ink);
+  paint-order: stroke fill;
+}
+
+.intro__tagline {
+  margin-top: var(--space-3);
+  max-width: 34rem;
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+.intro__modes {
+  margin-top: var(--space-6);
+  width: 100%;
+  max-width: 46rem;
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* --- Mode cards ------------------------------------------------------------------ */
+.mode-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "art body"
+    "art cta";
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  text-align: left;
+  text-decoration: none;
+  background: var(--paper);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pixel);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.mode-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.mode-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.mode-card__art {
+  grid-area: art;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+}
+
+.mode-card--village .mode-card__art {
+  background: var(--grass-green);
+}
+
+.mode-card__art svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.mode-card__body {
+  grid-area: body;
+  display: grid;
+  gap: 2px;
+}
+
+.mode-card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+}
+
+.mode-card__text {
+  font-size: var(--fs-sm);
+  color: var(--color-text-soft);
+}
+
+.mode-card__cta {
+  grid-area: cta;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--roof-shadow);
+}
+
+.mode-card__cta svg {
+  width: 1em;
+  height: 1em;
+  transition: transform var(--dur-fast);
+}
+
+.mode-card:hover .mode-card__cta svg {
+  transform: translateX(3px);
+}
+
+/* --- Guide character + bubble ------------------------------------------------------- */
+.intro__guide {
+  position: absolute;
+  z-index: 3;
+  right: calc(var(--gutter) + var(--safe-right));
+  bottom: calc(min(52vh, 560px) * 0.1);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.intro__character {
+  width: clamp(64px, 9vw, 112px);
+  flex-shrink: 0;
+}
+
+.intro__character svg {
+  width: 100%;
+  height: auto;
+}
+
+.speech-bubble {
+  position: relative;
+  max-width: 13.5rem;
+  margin-bottom: 4.5rem;
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  background: var(--paper);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pixel-sm);
+  animation: fade-in-up var(--dur-slow) var(--ease-out) 0.6s both;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  bottom: 14px;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border-right: var(--border-thin);
+  border-bottom: var(--border-thin);
+  transform: rotate(-45deg);
+}
+
+/* Character idle: breathing torso, blinking, gentle bob */
+.character-idle .character-art {
+  animation: bob 3.2s var(--ease-in-out) infinite;
+}
+
+.character-art .ch-torso,
+.character-art .ch-head {
+  transform-box: view-box;
+  transform-origin: 48px 114px;
+}
+
+.character-idle .ch-torso {
+  animation: breathe 3.2s var(--ease-in-out) infinite;
+}
+
+.character-art .ch-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s linear infinite;
+}
+
+/* --- Breakpoints ---------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  .intro__content {
+    padding-bottom: 14rem;
+  }
+
+  .intro__modes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mode-card {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "art"
+      "body"
+      "cta";
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .intro__content {
+    padding-bottom: 12rem;
+  }
+
+  .speech-bubble {
+    max-width: 15rem;
+    margin-bottom: 7rem;
+    font-size: var(--fs-sm);
+  }
+}
+
+@media (max-height: 620px) and (min-width: 640px) {
+  .intro__content {
+    padding-bottom: 9rem;
+  }
+
+  .intro__character {
+    width: 56px;
+  }
+
+  .speech-bubble {
+    max-width: 11rem;
+    margin-bottom: 3rem;
+  }
+}

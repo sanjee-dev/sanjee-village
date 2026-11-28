@@ -1,0 +1,17 @@
+# Local backups (old site copies, SQL dumps) — never commit
+/backups/
+
+# Dependencies / build output
+node_modules/
+
+# Secrets (backend/.gitignore also covers backend/.env)
+.env
+.env.*
+!.env.example
+
+# Logs, caches, OS / editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

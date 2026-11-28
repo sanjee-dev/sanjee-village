@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Screen 6 — Contact
+   ========================================================================== */
+.contact-page {
+  padding-bottom: var(--space-8);
+}
+
+.contact-body {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+  padding-top: var(--space-6);
+}
+
+.contact-body__links .section__title,
+.contact-body__form .section__title {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .contact-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .contact-body--single {
+    grid-template-columns: minmax(0, 42rem);
+    justify-content: center;
+  }
+}

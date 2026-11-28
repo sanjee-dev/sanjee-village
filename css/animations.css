@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Shared keyframes. Scene files reference these by name.
+   Reduced motion is handled globally in reset.css and per-effect below.
+   ========================================================================== */
+@keyframes scene-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scene-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92) rotate(var(--popup-tilt)); }
+  to   { opacity: 1; transform: scale(1) rotate(var(--popup-tilt)); }
+}
+
+@keyframes pop-out {
+  from { opacity: 1; transform: scale(1) rotate(var(--popup-tilt)); }
+  to   { opacity: 0; transform: scale(0.95) rotate(var(--popup-tilt)); }
+}
+
+/* Clouds drift across their container; --drift-distance set per cloud */
+@keyframes cloud-drift {
+  from { transform: translateX(-30vw); }
+  to   { transform: translateX(var(--drift-distance, 130vw)); }
+}
+
+@keyframes cloud-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(1.025); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50%      { transform: rotate(1.2deg); }
+}
+
+@keyframes leg-swing {
+  0%, 100% { transform: rotate(18deg); }
+  50%      { transform: rotate(-18deg); }
+}
+
+@keyframes arm-swing {
+  0%, 100% { transform: rotate(-16deg); }
+  50%      { transform: rotate(16deg); }
+}
+
+@keyframes walk-bounce {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75%      { transform: translateY(-3%); }
+}
+
+@keyframes wing-flap {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(-0.6); }
+}
+
+@keyframes bird-fly {
+  0%   { transform: translate(-10vw, 0); }
+  25%  { transform: translate(25vw, -14px); }
+  50%  { transform: translate(60vw, 6px); }
+  75%  { transform: translate(90vw, -10px); }
+  100% { transform: translate(120vw, 0); }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgb(255 233 168 / 0.85), 0 0 0 2px var(--ink); }
+  70%  { box-shadow: 0 0 0 12px rgb(255 233 168 / 0), 0 0 0 2px var(--ink); }
+  100% { box-shadow: 0 0 0 0 rgb(255 233 168 / 0), 0 0 0 2px var(--ink); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 0.95; }
+}
+
+@keyframes prompt-bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, -4px); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes steam {
+  0%   { opacity: 0; transform: translateY(0) scaleX(1); }
+  30%  { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-14px) scaleX(1.4); }
+}
+
+/* Utility animation classes */
+.anim-bob       { animation: bob 3s var(--ease-in-out) infinite; }
+.anim-fade-in   { animation: fade-in var(--dur-slow) var(--ease-out) both; }
+.anim-fade-up   { animation: fade-in-up var(--dur-slow) var(--ease-out) both; }
+
+/* Pausing hook: scene adds .is-paused when tab hidden */
+.is-paused *,
+.is-paused *::before,
+.is-paused *::after {
+  animation-play-state: paused !important;
+}

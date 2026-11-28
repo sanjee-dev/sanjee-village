@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Design tokens. Every colour, size, radius, shadow and duration used in the
+   project comes from here.
+
+   Breakpoints (mobile-first; CSS variables cannot be used inside @media):
+     base     320–479   phones (320 / 375 / 390 / 430)
+     480px    large phones
+     768px    tablets
+     1024px   laptops
+     1440px   desktops
+     1920px   large screens
+   ========================================================================== */
+:root {
+  /* Palette — exact values from the brief */
+  --sky-blue: #8EC9F0;
+  --mountain-blue: #7F9BB5;
+  --grass-green: #8DB255;
+  --roof-red: #D1493B;
+  --cream: #FFF4DC;
+  --wood-brown: #8B5A2B;
+  --paper: #FBF1DE;
+  --ink: #2B2B2B;
+
+  /* Painted village palette */
+  --sky-top: #5A9AD8;
+  --sky-bottom: #A9D3F0;
+  --cloud: #FFF6E5;
+  --mountain-far-v: #8FA9C4;
+  --mountain-near-v: #6F8FAF;
+  --hill: #9CC15F;
+  --grass: #86B04A;
+  --grass-deep: #5F8A34;
+  --tree-green-v: #7FA845;
+  --tree-olive-v: #A8B84A;
+  --tree-trunk: #7A4E2D;
+  --roof-teal: #3E8E8A;
+  --wall-cream: #FFF1D6;
+  --wood-light-v: #C08A4F;
+  --window-glow: #FFD36B;
+
+  /* Supporting shades (same family) */
+  --sky-light: #BFE1F7;
+  --sky-deep: #6FB4E3;
+  --mountain-far: #A7BCCF;
+  --mountain-near: #6A87A3;
+  --snow: #F4F1EA;
+  --hill-green: #A6C46A;
+  --hill-far: #B9D184;
+  --grass-dark: #6F9440;
+  --tree-olive: #7E8F3A;
+  --tree-green: #5E8B3E;
+  --tree-dark: #4A6F31;
+  --roof-orange: #E07A3F;
+  --roof-shadow: #A8382D;
+  --wall-shadow: #EAD9B5;
+  --wood-dark: #6B4421;
+  --wood-light: #B07A45;
+  --chair-green: #5C8A57;
+  --flower-pink: #F2A7B5;
+  --flower-yellow: #F6D365;
+  --flower-white: #FFFDF6;
+  --glow: #FFE9A8;
+  --screen-glow: #CFEFFF;
+  --ink-soft: #4A4A4A;
+  --ink-muted: #6B6358;
+  --white: #FFFFFF;
+  --danger: #B3261E;
+  --danger-bg: #FBE3E0;
+  --success: #2E6B31;
+  --success-bg: #E2F1DC;
+  --info-bg: #E3F1FB;
+
+  /* Semantic roles */
+  --color-bg: var(--paper);
+  --color-surface: var(--cream);
+  --color-surface-raised: #FFFAEE;
+  --color-text: var(--ink);
+  --color-text-soft: var(--ink-soft);
+  --color-text-muted: var(--ink-muted);
+  --color-border: var(--ink);
+  --color-accent: var(--roof-red);
+  --color-accent-hover: var(--roof-shadow);
+  --color-focus: #1F5FAD;
+
+  /* Typography */
+  --font-heading: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --fs-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+  --fs-xl: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
+  --fs-2xl: clamp(1.75rem, 1.4rem + 1.8vw, 2.75rem);
+  --fs-3xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-body: 1.6;
+
+  /* Spacing — 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --content-max: 72rem;
+  --reading-max: 42rem;
+  --nav-height: 3.75rem;
+
+  /* Shape */
+  --border-w: 1.5px;
+  --border-w-thick: 2.5px;
+  --border-thin: var(--border-w) solid var(--color-border);
+  --border-thick: var(--border-w-thick) solid var(--color-border);
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 6px 18px rgb(43 43 43 / 0.12);
+  --shadow-card: 0 2px 0 rgb(43 43 43 / 0.9), 0 10px 24px rgb(43 43 43 / 0.1);
+  --shadow-pixel: 3px 3px 0 var(--ink);
+  --shadow-pixel-sm: 2px 2px 0 var(--ink);
+  --shadow-popup: 0 3px 0 rgb(43 43 43 / 0.9), 0 24px 48px rgb(43 43 43 / 0.25);
+  --popup-tilt: -1deg;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+  --dur-scene: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layers */
+  --z-world: 0;
+  --z-hud: 20;
+  --z-nav: 30;
+  --z-tooltip: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-skip: 70;
+
+  /* Touch & safe areas */
+  --tap-min: 44px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-scene: 0ms;
+  }
+}

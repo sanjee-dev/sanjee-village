@@ -1,0 +1,23 @@
+/* ==========================================================================
+   main.css — single stylesheet entry. Order matters: tokens → reset →
+   layout → components → animations → scenes → modes → responsive.
+   ========================================================================== */
+@import url("variables.css");
+@import url("reset.css");
+@import url("layout.css");
+@import url("components.css");
+@import url("animations.css");
+
+@import url("scenes/intro.css");
+@import url("scenes/village.css");
+@import url("scenes/room.css");
+@import url("scenes/case-study.css");
+@import url("scenes/experience.css");
+@import url("scenes/notes.css");
+@import url("scenes/contact.css");
+@import url("scenes/reference.css");
+@import url("scenes/site-footer.css");
+
+@import url("modes/basic-mode.css");
+
+@import url("responsive.css");

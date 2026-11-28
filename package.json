@@ -1,0 +1,9 @@
+{
+  "name": "village-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive village portfolio — static site (no build step).",
+  "scripts": {
+    "start": "python -m http.server 5173 --bind 127.0.0.1"
+  }
+}

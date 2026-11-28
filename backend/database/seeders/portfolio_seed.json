@@ -1,0 +1,640 @@
+﻿{
+  "api": {
+    "baseUrl": ""
+  },
+  "site": {
+    "title": "Sanjeev",
+    "siteLabel": "sanjee.dev",
+    "description": "Interactive game-style portfolio of Sanjeev Vijayaratnam — explore a cozy cartoon village or switch to a classic portfolio.",
+    "lang": "en"
+  },
+  "profile": {
+    "name": "Sanjeev Vijayaratnam",
+    "displayName": "Sanjeev V",
+    "role": "Computer Science Undergraduate",
+    "location": {
+      "city": "",
+      "country": "Sri Lanka"
+    },
+    "tagline": "IT student & software engineer. Pick your path into my world.",
+    "bio": "",
+    "shortBio": "",
+    "interests": [],
+    "direction": "",
+    "profileImage": "",
+    "profileImageAlt": "Portrait of Sanjeev Vijayaratnam",
+    "resume": "",
+    "availability": ""
+  },
+  "social": {
+    "email": "",
+    "facebook": "https://www.facebook.com/share/1M9GaUWoDy/?mibextid=wwXIfr",
+    "instagram": "https://www.instagram.com/sanjeeee_?lqvp=MXFtOWl4cHZmejZ0Mg%3D%3D&utm_source=qr",
+    "linkedin": "https://www.linkedin.com/in/sanjeevvijay?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    "github": "https://github.com/sanjee-dev",
+    "website": "https://sanjee.co",
+    "medium": ""
+  },
+  "features": {
+    "ctaDuck": true,
+    "mascot": true
+  },
+  "education": [
+    {
+      "id": "sliit",
+      "institution": "SLIIT",
+      "qualification": "",
+      "field": "",
+      "location": "Sri Lanka",
+      "startDate": "",
+      "endDate": "",
+      "current": true,
+      "grade": "",
+      "description": "",
+      "knowledge": [],
+      "highlights": []
+    }
+  ],
+  "experience": [],
+  "skills": [
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "Languages",
+      "onBookshelf": true
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "category": "Frameworks",
+      "onBookshelf": true
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "category": "Frameworks",
+      "onBookshelf": true
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "category": "Databases",
+      "onBookshelf": true
+    },
+    {
+      "id": "android-studio",
+      "name": "Android Studio",
+      "category": "Tools",
+      "onBookshelf": true
+    }
+  ],
+  "copy": {
+    "servicesIntro": "",
+    "toolsIntro": ""
+  },
+  "services": [
+    {
+      "id": "web",
+      "title": "Web Development",
+      "description": "",
+      "icon": "web",
+      "skills": []
+    },
+    {
+      "id": "backend",
+      "title": "Backend and APIs",
+      "description": "",
+      "icon": "api",
+      "skills": [
+        "laravel"
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "description": "",
+      "icon": "database",
+      "skills": [
+        "sqlite"
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile Applications",
+      "description": "",
+      "icon": "mobile",
+      "skills": [
+        "flutter",
+        "java",
+        "android-studio"
+      ]
+    },
+    {
+      "id": "ui",
+      "title": "UI Design",
+      "description": "",
+      "icon": "design",
+      "skills": []
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud and Deployment",
+      "description": "",
+      "icon": "cloud",
+      "skills": []
+    }
+  ],
+  "journey": [
+    {
+      "id": "school",
+      "stage": "school",
+      "ref": null,
+      "title": "",
+      "place": "",
+      "period": "",
+      "description": "",
+      "pin": {
+        "x": 42,
+        "y": 30
+      }
+    },
+    {
+      "id": "sliit",
+      "stage": "university",
+      "ref": {
+        "type": "education",
+        "id": "sliit"
+      },
+      "title": "",
+      "place": "",
+      "period": "",
+      "description": "",
+      "pin": {
+        "x": 30,
+        "y": 72
+      }
+    },
+    {
+      "id": "internship",
+      "stage": "internship",
+      "ref": null,
+      "title": "",
+      "place": "",
+      "period": "",
+      "description": "",
+      "pin": {
+        "x": 36,
+        "y": 78
+      }
+    },
+    {
+      "id": "current",
+      "stage": "current",
+      "ref": null,
+      "title": "Computer Science Undergraduate",
+      "place": "Sri Lanka",
+      "period": "Now",
+      "description": "",
+      "pin": {
+        "x": 55,
+        "y": 55
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "task-manager",
+      "slug": "task-manager",
+      "name": "Task Manager",
+      "category": "Mobile & Web",
+      "type": [
+        "mobile",
+        "web"
+      ],
+      "status": "",
+      "completedDate": "",
+      "featured": true,
+      "order": 1,
+      "summary": "",
+      "description": "",
+      "problem": "",
+      "techStack": [
+        "Flutter",
+        "Laravel"
+      ],
+      "architecture": {
+        "summary": "",
+        "layers": [
+          {
+            "name": "Frontend",
+            "detail": "Flutter"
+          },
+          {
+            "name": "Backend",
+            "detail": "Laravel"
+          }
+        ]
+      },
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "screenshots": [],
+      "links": {
+        "github": "",
+        "demo": ""
+      }
+    },
+    {
+      "id": "rentwheels",
+      "slug": "rentwheels",
+      "name": "RentWheels",
+      "category": "",
+      "type": [],
+      "status": "",
+      "completedDate": "",
+      "featured": true,
+      "order": 2,
+      "summary": "",
+      "description": "",
+      "problem": "",
+      "techStack": [],
+      "architecture": {
+        "summary": "",
+        "layers": []
+      },
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "screenshots": [],
+      "links": {
+        "github": "",
+        "demo": ""
+      }
+    },
+    {
+      "id": "my-sliit",
+      "slug": "my-sliit",
+      "name": "MY SLIIT",
+      "category": "Mobile",
+      "type": [
+        "mobile"
+      ],
+      "status": "",
+      "completedDate": "",
+      "featured": true,
+      "order": 3,
+      "summary": "",
+      "description": "",
+      "problem": "",
+      "techStack": [
+        "Android Studio",
+        "Java",
+        "SQLite"
+      ],
+      "architecture": {
+        "summary": "",
+        "layers": []
+      },
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "screenshots": [],
+      "links": {
+        "github": "",
+        "demo": ""
+      }
+    },
+    {
+      "id": "fasttrack-logistics",
+      "slug": "fasttrack-logistics",
+      "name": "FastTrack Logistics",
+      "category": "",
+      "type": [],
+      "status": "",
+      "completedDate": "",
+      "featured": false,
+      "order": 4,
+      "summary": "",
+      "description": "",
+      "problem": "",
+      "techStack": [],
+      "architecture": {
+        "summary": "",
+        "layers": []
+      },
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "screenshots": [],
+      "links": {
+        "github": "",
+        "demo": ""
+      }
+    },
+    {
+      "id": "patient-record",
+      "slug": "patient-record",
+      "name": "Patient Record",
+      "category": "",
+      "type": [],
+      "status": "",
+      "completedDate": "",
+      "featured": false,
+      "order": 5,
+      "summary": "",
+      "description": "",
+      "problem": "",
+      "techStack": [],
+      "architecture": {
+        "summary": "",
+        "layers": []
+      },
+      "features": [],
+      "challenges": [],
+      "learnings": [],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "screenshots": [],
+      "links": {
+        "github": "",
+        "demo": ""
+      }
+    }
+  ],
+  "achievements": [],
+  "testimonials": [
+    {
+      "id": "sample-1",
+      "sample": true,
+      "quote": "Sample recommendation: a dependable teammate who breaks big problems into clear, testable steps and keeps the team moving.\n\nAlways happy to review code and explain the reasoning behind a design.",
+      "name": "Colleague name",
+      "role": "Software Engineer",
+      "company": "Company"
+    },
+    {
+      "id": "sample-2",
+      "sample": true,
+      "quote": "Sample recommendation: picks up new frameworks quickly and ships clean, well-documented features on time.",
+      "name": "Team lead name",
+      "role": "Tech Lead",
+      "company": "Company"
+    },
+    {
+      "id": "sample-3",
+      "sample": true,
+      "quote": "Sample recommendation: great communicator in group projects — organised, curious and always ready to help others debug.",
+      "name": "Lecturer name",
+      "role": "Senior Lecturer",
+      "company": "University"
+    }
+  ],
+  "certificates": [],
+  "notes": [
+    {
+      "id": "sample-laravel-api",
+      "slug": "laravel-rest-api-basics",
+      "sample": true,
+      "title": "Building a clean REST API with Laravel",
+      "description": "Routes, controllers, resources and validation — the structure I use for small APIs.",
+      "category": "Tutorials",
+      "tags": [
+        "laravel",
+        "php",
+        "api"
+      ],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "publishDate": "2026-10-12",
+      "readingTime": null,
+      "status": "published",
+      "externalUrl": "",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sample note: a small REST API stays easy to maintain when each layer has one job."
+        },
+        {
+          "type": "h2",
+          "text": "The structure"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Routes in routes/api.php",
+            "Thin controllers",
+            "Form Requests for validation",
+            "API Resources for responses"
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "php",
+          "code": "Route::apiResource('tasks', TaskController::class);"
+        },
+        {
+          "type": "p",
+          "text": "Sample note: replace this text with your own write-up."
+        }
+      ]
+    },
+    {
+      "id": "sample-flutter-state",
+      "slug": "flutter-state-management",
+      "sample": true,
+      "title": "Flutter state management, simply explained",
+      "description": "When setState is enough, and when to reach for Provider or Riverpod.",
+      "category": "Technical Notes",
+      "tags": [
+        "flutter",
+        "dart",
+        "mobile"
+      ],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "publishDate": "2026-09-02",
+      "readingTime": null,
+      "status": "published",
+      "externalUrl": "",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sample note: start with setState for local UI state, then lift state up only when two widgets need it."
+        },
+        {
+          "type": "h2",
+          "text": "Rule of thumb"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Local state: setState",
+            "Shared state: Provider / Riverpod",
+            "Server data: a repository + caching"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample-git-workflow",
+      "slug": "git-workflow-for-teams",
+      "sample": true,
+      "title": "A simple Git workflow for student teams",
+      "description": "Branches, pull requests and commit messages that keep group projects calm.",
+      "category": "Software Engineering",
+      "tags": [
+        "git",
+        "github",
+        "teamwork"
+      ],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "publishDate": "2026-07-20",
+      "readingTime": null,
+      "status": "published",
+      "externalUrl": "",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sample note: one feature per branch, small pull requests and a short review checklist."
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "code": "git switch -c feature/login-form"
+        }
+      ]
+    },
+    {
+      "id": "sample-sql-indexes",
+      "slug": "sql-indexes-101",
+      "sample": true,
+      "title": "SQL indexes 101",
+      "description": "Why a query got 50x faster after adding one index — and when indexes hurt.",
+      "category": "Learning Updates",
+      "tags": [
+        "sql",
+        "mysql",
+        "performance"
+      ],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "publishDate": "2026-05-08",
+      "readingTime": null,
+      "status": "published",
+      "externalUrl": "",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sample note: an index is a sorted lookup table. It speeds up reads on the indexed columns but slows down writes a little."
+        },
+        {
+          "type": "code",
+          "lang": "sql",
+          "code": "CREATE INDEX idx_tasks_user ON tasks(user_id);"
+        }
+      ]
+    },
+    {
+      "id": "note-template",
+      "slug": "note-template",
+      "title": "Example note (draft template)",
+      "description": "Copy this entry, change the fields and set status to \"published\".",
+      "category": "Technical Notes",
+      "tags": [
+        "template"
+      ],
+      "cover": {
+        "src": "",
+        "alt": ""
+      },
+      "publishDate": "",
+      "readingTime": null,
+      "externalUrl": "",
+      "status": "draft",
+      "content": [
+        {
+          "type": "p",
+          "text": "Write your first paragraph here."
+        },
+        {
+          "type": "h2",
+          "text": "A section heading"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Point one",
+            "Point two"
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "js",
+          "code": "console.log('hello village');"
+        }
+      ]
+    }
+  ],
+  "contactForm": {
+    "endpoint": "",
+    "method": "POST",
+    "minMessageLength": 20,
+    "maxMessageLength": 2000
+  },
+  "assets": {
+    "village": {
+      "sky": "",
+      "clouds": "",
+      "mountains": "",
+      "hills": "",
+      "trees": "",
+      "main": "",
+      "foreground": "",
+      "houses": {
+        "start": "",
+        "work": "",
+        "skills": "",
+        "experience": "",
+        "about": "",
+        "contact": ""
+      }
+    },
+    "room": {
+      "background": ""
+    },
+    "character": {
+      "image": "",
+      "walkSheet": "",
+      "walkFrames": 6
+    },
+    "audio": {
+      "ambient": ""
+    }
+  }
+}

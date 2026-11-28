@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Reference page
+   ========================================================================== */
+.reference-page {
+  padding-bottom: var(--space-8);
+}
+
+.reference-content {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-6);
+}
+
+.reference-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.reference-card {
+  padding: var(--space-5);
+  background: var(--color-surface-raised);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.reference-card__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-lg);
+}
+
+.reference-card__list {
+  display: grid;
+}
+
+.reference-detail {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.85fr) minmax(0, 1.5fr);
+  align-items: start;
+  column-gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid rgb(43 43 43 / 0.14);
+}
+
+.reference-detail:last-child {
+  border-bottom: 0;
+}
+
+.reference-detail dt {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.reference-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.reference-card .btn {
+  margin-top: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.reference-card .btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 520px) {
+  .reference-detail {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-1);
+  }
+}
+
+@media print {
+  .reference-page .navbar,
+  .reference-page .reference-card .btn {
+    display: none;
+  }
+
+  .reference-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+/* Phones: grid items may shrink below their content width, so a long value
+   or label wraps inside the card instead of pushing it off-screen. */
+.reference-content > *,
+.reference-grid > *,
+.reference-detail > * {
+  min-width: 0;
+}
+
+.reference-detail dt {
+  overflow-wrap: anywhere;
+}
+
+.reference-card .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}

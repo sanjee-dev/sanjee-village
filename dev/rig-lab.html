@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Rig Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
+  <style>
+    :root { --ink: #2B2B2B; --paper: #FBF1DE; --sky: #CFEAFB; --ground: #D9B27C; --accent: #6A3DF0; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body { font-family: "Space Mono", monospace; color: var(--ink); background: var(--sky); overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
+
+    /* ---- stage: plain ground; stripes scroll so planted feet can be checked */
+    .stage { position: relative; overflow: hidden; background: linear-gradient(180deg, #8FD0F5, #E4F4FF 75%); }
+    .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: var(--ground); border-top: 3px solid #B88F58; }
+    .ticks { position: absolute; inset: 0 0 auto 0; height: 14px; background: repeating-linear-gradient(90deg, #B88F58 0 3px, transparent 3px 60px); will-change: background-position; }
+    .rig-holder { position: absolute; left: 50%; bottom: 30%; height: min(400px, 62%); aspect-ratio: 96 / 160; transform: translate(-50%, 1.9%); }
+    .rig-holder svg { width: 100%; height: 100%; display: block; }
+    .dust { position: absolute; bottom: 30%; width: 22px; height: 12px; border-radius: 50%; background: #E9CFA4; opacity: 0; pointer-events: none; }
+    .dust.go { animation: dust .5s ease-out forwards; }
+    @keyframes dust { 0% { opacity: .9; transform: translate(0,0) scale(.5); } 100% { opacity: 0; transform: translate(var(--dx), -18px) scale(1.6); } }
+    .label { position: absolute; top: 12px; left: 12px; padding: 6px 10px; background: var(--paper); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-size: 12px; line-height: 1.6; min-width: 15rem; }
+    .label b { display: inline-block; min-width: 5.5rem; }
+
+    /* ---- debug panel */
+    .panel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px; background: var(--paper); border-top: 2px solid var(--ink); }
+    button, label.toggle { font: inherit; font-size: 13px; font-weight: 700; min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; user-select: none; -webkit-user-select: none; touch-action: none; }
+    button:active, button.held { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); background: #FFE9A8; }
+    button.primary { background: var(--accent); color: #fff; }
+    .hint { width: 100%; text-align: center; font-size: 11px; opacity: .75; }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="Character rig test stage">
+    <div class="ground"><div class="ticks" id="ticks"></div></div>
+    <div class="rig-holder" id="holder"></div>
+    <div class="label" id="readout" aria-live="off"></div>
+  </main>
+
+  <nav class="panel" aria-label="Rig debug controls">
+    <button type="button" data-hold="-1" aria-label="Hold to walk left">◀ Left</button>
+    <button type="button" data-hold="1" aria-label="Hold to walk right">Right ▶</button>
+    <label class="toggle"><input type="checkbox" id="run"> Run (Shift)</label>
+    <label class="toggle"><input type="checkbox" id="slow"> Slow-mo ¼×</label>
+    <button type="button" id="knock">Knock / Enter (E)</button>
+    <button type="button" class="primary" id="auto">▶ Auto test</button>
+    <p class="hint">Keys: ← → / A D walk · Shift run · E knock. Ground ticks move with the world: planted feet should stay still against them.</p>
+  </nav>
+
+  <script type="module" src="rig-lab.js"></script>
+</body>
+</html>

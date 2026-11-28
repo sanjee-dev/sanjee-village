@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Cross-cutting responsive rules (mobile-first). Scene-specific breakpoints
+   live next to the scene styles; this file holds shared ones.
+   ========================================================================== */
+
+@media (min-width: 480px) {
+  .toast-region {
+    left: auto;
+    right: calc(var(--space-5) + var(--safe-right));
+    translate: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .navbar__menu {
+    display: flex;
+  }
+
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__desktop-actions {
+    display: flex;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --content-max: 78rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --content-max: 84rem;
+  }
+}
+
+/* Hover-capable, precise pointers get hover affordances; touch does not */
+@media (hover: none) {
+  .btn:hover,
+  .contact-link:hover,
+  .project-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-pixel-sm);
+  }
+
+  .project-card:hover {
+    box-shadow: var(--shadow-card);
+  }
+}

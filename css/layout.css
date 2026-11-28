@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Layout — app shell, scene containers, generic content wrappers.
+   ========================================================================== */
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Programmatic focus targets (scene headings) don't need a ring: they are
+   not interactive. Keyboard users still see rings on every control. */
+[data-scene-focus]:focus,
+.scene h1[tabindex="-1"]:focus,
+.scene-root:focus {
+  outline: none;
+}
+
+.scene-root {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  outline: none;
+}
+
+/* Every scene is mounted into one .scene element */
+.scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  animation: scene-in var(--dur-scene) var(--ease-out) both;
+}
+
+.scene.is-leaving {
+  animation: scene-out var(--dur-scene) var(--ease-in-out) both;
+  pointer-events: none;
+}
+
+/* Full-viewport, non-scrolling scenes (intro, village, room) */
+.scene--stage {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Long-form, scrolling scenes (case study, notes, experience, contact, basic) */
+.scene--page {
+  background: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--reading {
+  max-width: calc(var(--reading-max) + 2 * var(--gutter));
+}
+
+.stack > * + * {
+  margin-top: var(--stack-gap, var(--space-4));
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-gap, var(--space-3));
+  align-items: center;
+}
+
+.grid-auto {
+  display: grid;
+  gap: var(--grid-gap, var(--space-5));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+}
+
+.page-header {
+  padding-block: calc(var(--nav-height) + var(--space-6)) var(--space-6);
+}
+
+.page-header__eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.page-header__title {
+  font-size: var(--fs-2xl);
+  margin-top: var(--space-2);
+}
+
+.page-header__lead {
+  margin-top: var(--space-3);
+  max-width: var(--reading-max);
+  color: var(--color-text-soft);
+  font-size: var(--fs-lg);
+}
+
+.section {
+  padding-block: var(--space-7);
+}
+
+.section__title {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-5);
+}
+
+/* --- Accessibility helpers ------------------------------------------------ */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: calc(var(--space-2) + var(--safe-top));
+  left: calc(var(--space-2) + var(--safe-left));
+  z-index: var(--z-skip);
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* --- Boot / noscript -------------------------------------------------------- */
+.boot-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  background: var(--sky-blue);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+}
+
+.boot-screen__house {
+  width: 48px;
+  height: 40px;
+  background:
+    linear-gradient(var(--cream), var(--cream)) bottom / 70% 55% no-repeat;
+  position: relative;
+  animation: bob 1.2s var(--ease-in-out) infinite;
+}
+
+.boot-screen__house::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 45% 0;
+  background: var(--roof-red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.noscript {
+  position: fixed;
+  inset: auto 0 0 0;
+  padding: var(--space-4);
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+  font-family: var(--font-ui);
+}
+
+/* While a game scene is active, the page itself must not scroll or bounce */
+html.is-game-active,
+html.is-game-active body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}

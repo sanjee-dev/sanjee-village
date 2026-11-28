@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Screen 5 — Experience
+   ========================================================================== */
+.experience-page {
+  padding-bottom: var(--space-8);
+}
+
+.experience-body {
+  max-width: calc(52rem + 2 * var(--gutter));
+}
+
+/* Timeline entries as paper cards */
+.timeline--cards .timeline__item {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-raised);
+  border: var(--border-thin);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.timeline--cards .timeline__marker {
+  top: 1.4rem;
+}
+
+.timeline__meta {
+  margin-top: var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.timeline__item.is-current .timeline__period::after {
+  content: "Current";
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--success-bg);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+}
